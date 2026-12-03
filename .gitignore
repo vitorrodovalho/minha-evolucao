@@ -1,0 +1,27 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vercel/
+
+# Private backups, imports and health records
+*backup*
+*Backup*
+private/
+imports/
+exports/
+data/
+*.csv
+*.xlsx
+*.sqlite*
+*.db
+
+# Build and local files
+node_modules/
+dist/
+.next/
+coverage/
+.DS_Store
+*.log
