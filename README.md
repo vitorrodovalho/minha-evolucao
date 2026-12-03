@@ -36,4 +36,4 @@ Este repositório público contém somente código e testes com dados fictícios
 
 Os testes de domínio e a compilação passaram. No banco foram testados isolamento de leitura e escrita entre usuários, bloqueio anônimo, duplicação de datas, atualização com versão antiga e rollback de importação inválida, em transação revertida.
 
-A publicação e os testes completos na conta pessoal ainda dependem da verificação de identidade solicitada pela Vercel e do login no aplicativo.
+O dashboard utiliza a proposta visual aprovada, com menu lateral e indicadores organizados por prioridade. O login aprovado foi preservado. A publicação é feita pela Vercel em https://minha-evolucao-chi.vercel.app. A importação de backups é manual, em Relatórios, na conta autenticada.
