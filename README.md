@@ -1,13 +1,39 @@
 # Minha Evolução
 
-Aplicativo pessoal de acompanhamento. Preparação da implantação com autenticação individual, armazenamento no Supabase e hospedagem na Vercel.
+Aplicativo de acompanhamento pessoal com interface em português, autenticação Supabase e publicação Vercel.
 
-## Estado
+## Funcionalidades
 
-Repositório inicial criado. O código da versão anterior ainda está sendo recuperado; o aplicativo ainda não foi implantado a partir deste repositório.
+- Pesagens por data, edição, lixeira e restauração.
+- Indicadores de peso, IMC, metas, gráficos e calendário.
+- Aplicações, diário, apetite, ciclo menstrual e suplementos.
+- Comparação de pesagens de sextas-feiras consecutivas, com referência pessoal de 500 g.
+- CSV compatível com Excel, relatório por impressão em PDF e backup JSON.
+- Importação atômica, salvamento automático com confirmação e controle de versão por registro.
+- Sincronização Realtime, atualização periódica e ao retornar à página.
 
-## Privacidade
+## Desenvolvimento
 
-Este repositório público deve conter somente código e documentação sem dados pessoais. Backups, registros de saúde, senhas e chaves secretas não devem ser adicionados, inclusive em exemplos, testes, capturas de tela ou histórico de commits.
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+npm test
+npm run build
+```
 
-Os dados pessoais deverão ser importados no banco privado após autenticação. O arquivo `.gitignore` é uma proteção auxiliar e não substitui a revisão de cada arquivo antes da publicação.
+Preencha apenas a URL e a chave pública do Supabase. Nunca use `service_role` no cliente. Aplique a migração de `supabase/migrations` uma vez no projeto vazio e configure a URL definitiva nos redirecionamentos de autenticação.
+
+## Privacidade e confiabilidade
+
+O banco utiliza Row Level Security vinculada a `auth.uid()`. Não há acesso anônimo às tabelas nem permissão de exclusão permanente para usuários. A aplicação mantém os dados de saúde em memória; somente a sessão de login permanece no navegador. Alterações sem conexão ficam nesta aba até serem confirmadas pelo servidor. Não feche a aba enquanto houver alterações não salvas.
+
+Atualizações usam a versão lida para impedir sobrescritas silenciosas entre dispositivos. Um conflito exige revisar o rascunho e reabrir o registro. A importação mantém registros existentes, sem substituir pesagens na mesma data.
+
+Este repositório público contém somente código e testes com dados fictícios. Backups e dados pessoais devem ser importados apenas na conta autenticada, nunca enviados ao GitHub. Revise cada alteração antes de publicar; `.gitignore` é apenas uma proteção auxiliar.
+
+## Verificações
+
+Os testes de domínio e a compilação passaram. No banco foram testados isolamento de leitura e escrita entre usuários, bloqueio anônimo, duplicação de datas, atualização com versão antiga e rollback de importação inválida, em transação revertida.
+
+A publicação e os testes completos na conta pessoal ainda dependem da verificação de identidade solicitada pela Vercel e do login no aplicativo.
